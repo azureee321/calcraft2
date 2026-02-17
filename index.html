@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculus Helper — Pa Yang</title>
+
+  <!-- Fonts + Icons + MathJax -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">📘</div>
+        <div class="brand">Calculus Helper</div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-target="landing" onclick="showSection('landing')">
+          <i class="fa-solid fa-house"></i><span>Home</span>
+        </button>
+        <button class="nav-btn" data-target="moduleOverview" onclick="showSection('moduleOverview')">
+          <i class="fa-solid fa-book-open"></i><span>Modules</span>
+        </button>
+        <button class="nav-btn" data-target="exponents" onclick="showSection('exponents')">
+          <i class="fa-solid fa-superscript"></i><span>Exponents</span>
+        </button>
+        <button class="nav-btn" data-target="derivatives" onclick="showSection('derivatives')">
+          <i class="fa-solid fa-square-root-variable"></i><span>Derivatives</span>
+        </button>
+        <button class="nav-btn" data-target="polynomials" onclick="showSection('polynomials')">
+          <i class="fa-solid fa-plus-minus"></i><span>Polynomials</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="about">
+          <div class="avatar">PY</div>
+          <div>
+            <div class="who">Pa Yang</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <!-- Landing Section -->
+      <section id="landing" class="section active-section">
+        <div class="hero-card">
+          <h1>CalCraft</h1>
+          <p class="lead">Clean, interactive, step-by-step helpers for Exponents, Derivatives, and Polynomials.</p>
+          <div class="cta-row">
+            <button class="btn primary" onclick="showSection('moduleOverview')">Start Learning</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module Overview -->
+      <section id="moduleOverview" class="section">
+        <div class="hero-card">
+          <h2>Choose a Module</h2>
+          <p>Pick a topic to start your step-by-step learning journey.</p>
+        </div>
+
+        <div class="cards-row">
+          <div class="info-card" onclick="showSection('exponents')">
+            <div class="icon"><i class="fa-solid fa-superscript"></i></div>
+            <h3>Law of Exponents</h3>
+            <p>Type an exponent expression and receive a clear, step-by-step solution and final result.</p>
+          </div>
+
+          <div class="info-card" onclick="showSection('derivatives')">
+            <div class="icon"><i class="fa-solid fa-square-root-variable"></i></div>
+            <h3>Rules of Derivatives</h3>
+            <p>Learn the first 5 rules. Enter functions & see step-by-step solutions.</p>
+          </div>
+
+          <div class="info-card" onclick="showSection('polynomials')">
+            <div class="icon"><i class="fa-solid fa-plus-minus"></i></div>
+            <h3>Polynomials & Trinomials</h3>
+            <p>Simplify polynomials: enter an expression to get guided, step-by-step simplification and the final result.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exponents Section -->
+      <section id="exponents" class="section">
+        <div class="tool-container">
+          <div class="tool-head">
+            <h2><i class="fa-solid fa-superscript"></i> Law of Exponents</h2>
+          </div>
+          <div class="form-col">
+            <label>Choose Operation
+              <select id="expOperation" onchange="updateExpPlaceholder(); clearExp()">
+                <option value="zero">Zero Exponent Rule</option>
+                <option value="identity">Identity Exponent Rule</option>
+                <option value="product">Product Rule</option>
+                <option value="quotient">Quotient Rule</option>
+                <option value="negative">Negative Exponent Rule</option>
+                <option value="powerPower">Power of a Power Rule</option>
+                <option value="powerProduct">Power of a Product Rule</option>
+                <option value="powerQuotient">Power of a Quotient Rule</option>
+              </select>
+            </label>
+
+            <label>Expression
+              <input id="expInput" placeholder="e.g. x^2 * x^3 OR (x^2)^3" />
+            </label>
+
+            <div class="small-row">
+              <button class="btn primary" onclick="solveExponent()">Solve</button>
+              <button class="btn outline" onclick="clearExp()">Clear</button>
+            </div>
+          </div>
+          <div id="expSteps" class="steps" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Derivatives Section -->
+      <section id="derivatives" class="section">
+        <div class="tool-container">
+          <div class="tool-head">
+            <h2><i class="fa-solid fa-square-root-variable"></i> Rules of Derivatives (1–5)</h2>
+          </div>
+          <div class="form-col">
+            <label>Choose rule
+              <select id="ruleSelect" onchange="fillRuleExample(this.value)">
+                <option value="">-- pick rule --</option>
+                <option value="1">1 — The Derivative of a Constant</option>
+                <option value="2">2 — The Derivative of a Constant Times a Function</option>
+                <option value="3">3 — Constant Multiple Rule</option>
+                <option value="4">4 — The Derivative of Sums and Difference</option>
+                <option value="5">5 — The Derivative of a Product</option>
+              </select>
+            </label>
+
+            <label>Function / Expression
+              <input id="functionInput" placeholder="e.g. 5x^3 + 2x - 7" />
+            </label>
+
+            <div class="small-row">
+              <button class="btn primary" onclick="solveDerivativeRule()">Solve</button>
+              <button class="btn outline" onclick="clearDerivative()">Clear</button>
+            </div>
+          </div>
+          <div id="derivSteps" class="steps" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Polynomials Section -->
+      <section id="polynomials" class="section">
+        <div class="tool-container">
+          <div class="tool-head">
+            <h2><i class="fa-solid fa-plus-minus"></i> Polynomials & Trinomials</h2>
+          </div>
+          <div class="form-col">
+            <label>Polynomial 1
+              <input id="poly1" placeholder="e.g. 2x^2 + 3x + 1" />
+            </label>
+
+            <label>Polynomial 2
+              <input id="poly2" placeholder="e.g. x^2 - 4x + 5" />
+            </label>
+
+            <label>Operation
+              <select id="polyOperation">
+                <option value="add">Addition</option>
+                <option value="sub">Subtraction</option>
+                <option value="mul">Multiplication</option>
+                <option value="div">Division</option>
+              </select>
+            </label>
+
+            <div class="small-row">
+              <button class="btn primary" onclick="solvePolynomial()">Solve</button>
+              <button class="btn outline" onclick="clearPoly()">Clear</button>
+            </div>
+          </div>
+          <div id="polySteps" class="steps" aria-live="polite"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+  <script>
+    function updateExpPlaceholder() {
+      const op = document.getElementById("expOperation").value;
+      const input = document.getElementById("expInput");
+      let placeholderText = "Enter expression..."; 
+      switch (op) {
+        case "zero": placeholderText = "e.g. x^0"; break;
+        case "identity": placeholderText = "e.g. x^1"; break;
+        case "product": placeholderText = "e.g. x^2 * x^3"; break;
+        case "quotient": placeholderText = "e.g. x^5 / x^2"; break;
+        case "negative": placeholderText = "e.g. x^-3"; break;
+        case "powerPower": placeholderText = "e.g. (x^2)^3"; break;
+        case "powerProduct": placeholderText = "e.g. (xy)^2"; break;
+        case "powerQuotient": placeholderText = "e.g. (x/y)^3"; break;
+      }
+      input.placeholder = placeholderText;
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+      document.getElementById(id).classList.add('active-section');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      const btn = document.querySelector(`.nav-btn[data-target="${id}"]`);
+      if(btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
